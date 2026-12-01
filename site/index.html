@@ -432,6 +432,15 @@ tr:last-child td{ border-bottom:0; }
   *, *::before, *::after{ animation-duration:.001ms !important; animation-iteration-count:1 !important; transition-duration:.001ms !important; }
   .dotpop, .pindrop, .fly{ opacity:1; }
 }
+
+/* ==== App Conventions §3d (01-Dec-2026): mixed case, little air above the title ==== */
+.chap-k{ font:500 12px 'IBM Plex Sans', sans-serif; letter-spacing:0; text-transform:none; }
+.where{ font:600 11.5px 'IBM Plex Sans', sans-serif; letter-spacing:0; text-transform:none; }
+.clb .who{ font:600 11.5px 'IBM Plex Sans', sans-serif; letter-spacing:0; text-transform:none; }
+th{ font:600 11.5px 'IBM Plex Sans', sans-serif; letter-spacing:0; text-transform:none; }
+  @media screen{ body{ padding-top:6px; } .purpose-line{ margin-bottom:8px; } }
+  @media screen and (max-width:560px){ body{ padding-top:20px; } }   /* iPhone status-bar fade grays a title at 12 px */
+/* ==== end §3d ==== */
 </style>
 <!-- GGP-FOOTER-CSS START v1.16 · 25-Nov-2026 · shared footer styles + language core, App Conventions §5b · master: Control Panel repo tools/ggp-footer -->
 <script>
@@ -597,7 +606,7 @@ tr:last-child td{ border-bottom:0; }
 <div class="rig">
   <div class="title-row">
     <h1>Claude + ForeFlight Primer</h1>
-    <span class="ver mono">v0.45</span>
+    <span class="ver mono">v0.46</span>
   </div>
   <p class="purpose-line"><span class="purpose-label">Purpose:</span> Why connect Claude to your ForeFlight account, how to make the connection, and what the pairing looks like on a real trip and a real logbook.</p>
 
