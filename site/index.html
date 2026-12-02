@@ -442,7 +442,7 @@ th{ font:600 11.5px 'IBM Plex Sans', sans-serif; letter-spacing:0; text-transfor
   @media screen and (max-width:560px){ body{ padding-top:20px; } }   /* iPhone status-bar fade grays a title at 12 px */
 /* ==== end §3d ==== */
 </style>
-<!-- GGP-FOOTER-CSS START v1.16 · 25-Nov-2026 · shared footer styles + language core, App Conventions §5b · master: Control Panel repo tools/ggp-footer -->
+<!-- GGP-FOOTER-CSS START v1.17 · 02-Dec-2026 · shared footer styles + language core, App Conventions §5b · master: Control Panel repo tools/ggp-footer -->
 <script>
 (function () {
   if (window.ggpLang) return;
@@ -585,6 +585,9 @@ th{ font:600 11.5px 'IBM Plex Sans', sans-serif; letter-spacing:0; text-transfor
 .ggp-footer .ggp-pill span{ text-wrap:balance; }
 @media (max-width:400px){ .ggp-footer .ggp-pill{ font-size:12px; padding:8px 12px; gap:6px; } }
 .ggp-footer a:focus-visible, .ggp-footer .ggp-pill:focus-visible{ outline:2px solid var(--ggp-amber); outline-offset:2px; }
+/* v1.17: the row at the top left that holds the ‹ All Apps › nav (ggp-nav.js); here so its height is set before the script runs */
+.ggp-nav-row{ display:flex; align-items:center; justify-content:space-between; gap:10px; flex-wrap:wrap; margin:0 0 8px; min-height:28px; }
+@media print{ .ggp-nav-row{ display:none !important; } }
 @media print{
   .ggp-footer .ggp-back, .ggp-footer .ggp-extra, .ggp-footer .ggp-count, .ggp-footer .ggp-actions{ display:none !important; }
   .ggp-footer{ border-top:0; margin-top:8px; padding-top:0; }
@@ -604,15 +607,16 @@ th{ font:600 11.5px 'IBM Plex Sans', sans-serif; letter-spacing:0; text-transfor
 </head>
 <body>
 <div class="rig">
+  <div class="ggp-nav-row"><nav id="ggpNav" class="ggp-nav" aria-label="GeezerGeek Pilot apps"></nav></div>
   <div class="title-row">
     <h1>Claude + ForeFlight Primer</h1>
-    <span class="ver mono">v0.47</span>
+    <span class="ver mono">v0.48</span>
   </div>
   <p class="purpose-line"><span class="purpose-label">Purpose:</span> Why connect Claude to your ForeFlight account, how to make the connection, and what the pairing looks like on a real trip and a real logbook.</p>
 
   <nav class="rail" id="rail" aria-label="Chapters"></nav>
 
-  <div class="panel" id="panel">
+  <div class="panel" id="panel" data-ggp-noswipe>
 
     <!-- ===================== 0 HERO ===================== -->
     <section class="chap" data-title="Start" aria-label="Start">
@@ -1161,7 +1165,7 @@ th{ font:600 11.5px 'IBM Plex Sans', sans-serif; letter-spacing:0; text-transfor
 
   <p class="fine">Process last checked <span class="mono" id="lastChecked" data-checked="2026-10-30">30-Oct-2026</span>. Examples use the author's ForeFlight data (logbook totals lightly fictionalized) and a real Claude chat from 13-Oct-2026, trimmed. Not affiliated with ForeFlight or Anthropic. Not for flight; verify everything with official sources. Music: “Acoustic Guitar 1” by Audionautix, <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC BY 4.0</a>.</p>
 
-  <!-- GGP-FOOTER START v1.16 · 25-Nov-2026 · shared footer, App Conventions §5a · master: Control Panel repo tools/ggp-footer -->
+  <!-- GGP-FOOTER START v1.17 · 02-Dec-2026 · shared footer, App Conventions §5a · master: Control Panel repo tools/ggp-footer -->
 <footer class="ggp-footer">
   <div class="ggp-back"><a href="https://geezer-geek-pilot-control-panel.netlify.app/" data-es="&larr; Volver a las apps de GeezerGeek Pilot">&larr; Back to GeezerGeek Pilot Apps</a></div>
   <div class="ggp-credit">Wayne McClelland (<a href="https://geezer-geek-pilot-control-panel.netlify.app/airports/" target="_blank" rel="noopener" data-es="aeropuertos visitados">airports visited</a>), <a href="https://youtube.com/@GeezerGeekPilot" target="_blank" rel="noopener">GeezerGeek Pilot</a>, <a href="https://geezer-geek-pilot-control-panel.netlify.app/reference" target="_blank" rel="noopener" data-es="Material de referencia">Reference Materials</a></div>
@@ -1802,7 +1806,7 @@ fetch('https://tally.yuki.sh/counters/wamware/claude-foreflight-primer', { metho
   })
   .catch(() => { /* counter is a nice-to-have, never block the app */ });
 </script>
-<!-- GGP-FOOTER-JS START v1.16 · 25-Nov-2026 · shared footer script, App Conventions §6a/§6b · master: Control Panel repo tools/ggp-footer -->
+<!-- GGP-FOOTER-JS START v1.17 · 02-Dec-2026 · shared footer script, App Conventions §6a/§6b · master: Control Panel repo tools/ggp-footer -->
 <script>
 (() => {
   if (window.__ggpFooter) return;
@@ -1905,6 +1909,7 @@ fetch('https://tally.yuki.sh/counters/wamware/claude-foreflight-primer', { metho
   }
 })();
 </script>
+<script src="https://geezer-geek-pilot-control-panel.netlify.app/ggp-nav.js" defer></script>
 <!-- GGP-FOOTER-JS END -->
 </body>
 </html>
