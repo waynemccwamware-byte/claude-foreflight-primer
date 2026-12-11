@@ -442,7 +442,7 @@ th{ font:600 11.5px 'IBM Plex Sans', sans-serif; letter-spacing:0; text-transfor
   @media screen and (max-width:560px){ body{ padding-top:20px; } }   /* iPhone status-bar fade grays a title at 12 px */
 /* ==== end §3d ==== */
 </style>
-<!-- GGP-FOOTER-CSS START v1.19 · 10-Dec-2026 · shared footer styles + language core, App Conventions §5b · master: Control Panel repo tools/ggp-footer -->
+<!-- GGP-FOOTER-CSS START v1.20 · 11-Dec-2026 · shared footer styles + language core, App Conventions §5b · master: Control Panel repo tools/ggp-footer -->
 <script>
 (function () {
   if (window.ggpLang) return;
@@ -1193,7 +1193,7 @@ th{ font:600 11.5px 'IBM Plex Sans', sans-serif; letter-spacing:0; text-transfor
 
   <p class="fine">Process last checked <span class="mono" id="lastChecked" data-checked="2026-10-30">30-Oct-2026</span>. Examples use the author's ForeFlight data (logbook totals lightly fictionalized) and a real Claude chat from 13-Oct-2026, trimmed. Not affiliated with ForeFlight or Anthropic. Not for flight; verify everything with official sources. Music: “Acoustic Guitar 1” by Audionautix, <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC BY 4.0</a>.</p>
 
-  <!-- GGP-FOOTER START v1.19 · 10-Dec-2026 · shared footer, App Conventions §5a · master: Control Panel repo tools/ggp-footer -->
+  <!-- GGP-FOOTER START v1.20 · 11-Dec-2026 · shared footer, App Conventions §5a · master: Control Panel repo tools/ggp-footer -->
 <footer class="ggp-footer" data-ggp-app="Claude + ForeFlight Primer">
   <div class="ggp-back"><a href="https://geezer-geek-pilot-control-panel.netlify.app/" data-es="&larr; Volver a las apps de GeezerGeek Pilot">&larr; Back to GeezerGeek Pilot Apps</a></div>
   <div class="ggp-credit">Wayne McClelland (<a href="https://geezer-geek-pilot-control-panel.netlify.app/airports/" target="_blank" rel="noopener" data-es="aeropuertos visitados">airports visited</a>), <a href="https://youtube.com/@GeezerGeekPilot" target="_blank" rel="noopener">GeezerGeek Pilot</a>, <a href="https://geezer-geek-pilot-control-panel.netlify.app/reference" target="_blank" rel="noopener" data-es="Material de referencia">Reference Materials</a></div>
@@ -1834,7 +1834,7 @@ fetch('https://tally.yuki.sh/counters/wamware/claude-foreflight-primer', { metho
   })
   .catch(() => { /* counter is a nice-to-have, never block the app */ });
 </script>
-<!-- GGP-FOOTER-JS START v1.19 · 10-Dec-2026 · shared footer script, App Conventions §6a/§6b · master: Control Panel repo tools/ggp-footer -->
+<!-- GGP-FOOTER-JS START v1.20 · 11-Dec-2026 · shared footer script, App Conventions §6a/§6b · master: Control Panel repo tools/ggp-footer -->
 <script>
 (() => {
   if (window.__ggpFooter) return;
@@ -1932,7 +1932,7 @@ fetch('https://tally.yuki.sh/counters/wamware/claude-foreflight-primer', { metho
     x.setAttribute('aria-label', x.title);
     document.body.appendChild(wrap);
     const seen = new Set();
-    let raf = 0;
+    let raf = 0, curLift = 0;
     const soon = () => { if (!raf) raf = requestAnimationFrame(() => { raf = 0; update(); }); };
     const io = 'IntersectionObserver' in window ? new IntersectionObserver((es) => {
       es.forEach((e) => { if (e.isIntersecting) seen.add(e.target); else seen.delete(e.target); }); soon();
@@ -1951,15 +1951,19 @@ fetch('https://tally.yuki.sh/counters/wamware/claude-foreflight-primer', { metho
       const off = [...seen].some((b) => b.isConnected && b.offsetParent) || covered();
       wrap.classList.toggle('off', off);
       if (off) { const n = wrap.querySelector('.ggp-fab-note'); if (n) n.remove(); }
-      wrap.style.transform = '';
-      if (off) return;
-      const r = fab.getBoundingClientRect();
+      // v1.20 (Wayne, iPhone: the button bobbed up and down every second over Fly the Route's 3-D bar): the lift is worked out from
+      // where the button sits without it (its rectangle less the current translate) and set only when it changes; v1.19 cleared
+      // it and set it again on every check, and the .2 s transform transition made Safari animate down and back up each time
+      if (off) { if (curLift) { curLift = 0; wrap.style.transform = ''; } return; }
+      let ty = 0; try { ty = new DOMMatrixReadOnly(getComputedStyle(wrap).transform).m42 || 0; } catch (e) { /* no transform */ }
+      const q = fab.getBoundingClientRect(), r = { left: q.left, right: q.right, top: q.top - ty, bottom: q.bottom - ty };
       let lift = 0;
       document.querySelectorAll('.leaflet-control, .maplibregl-ctrl, [data-ggp-fab-avoid]').forEach((c) => {
         const b = c.getBoundingClientRect();
         if (b.width && b.height && b.right > r.left && b.left < r.right && b.bottom > r.top && b.top < r.bottom) lift = Math.max(lift, r.bottom - b.top + 8);
       });
-      if (lift) wrap.style.transform = 'translateY(-' + Math.round(lift) + 'px)';
+      lift = Math.round(lift);
+      if (lift !== curLift) { curLift = lift; wrap.style.transform = lift ? 'translateY(-' + lift + 'px)' : ''; }
     }
     addEventListener('scroll', soon, { passive: true });
     addEventListener('resize', soon);
